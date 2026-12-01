@@ -1,0 +1,90 @@
+---
+// =============================================================
+// 기본 레이아웃
+// - 모든 페이지가 공유하는 <html>, <head>, 헤더, 푸터를 담당합니다.
+// - 새 페이지를 만들 때는 이 레이아웃으로 감싸기만 하면 됩니다.
+//   예) <BaseLayout pageTitle="새 페이지"> ...내용... </BaseLayout>
+// =============================================================
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import BackgroundSignature from '../components/BackgroundSignature.astro';
+import { siteConfig } from '../config/site';
+import { themeStorageKey } from '../config/theme';
+import '../styles/global.css';
+
+interface Props {
+  /** 브라우저 탭에 표시할 페이지 제목 (없으면 사이트 이름만 표시) */
+  pageTitle?: string;
+  /** 페이지 설명 (없으면 사이트 기본 설명 사용) */
+  pageDescription?: string;
+}
+
+const { pageTitle, pageDescription = siteConfig.siteDescription } = Astro.props;
+const documentTitle = pageTitle ? `${pageTitle} · ${siteConfig.siteName}` : siteConfig.siteName;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- 문서 기본 정보 -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{documentTitle}</title>
+    <meta name="description" content={pageDescription} />
+
+    <!-- 공유 미리보기(Open Graph) -->
+    <meta property="og:title" content={documentTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:type" content="website" />
+
+    <!-- 파비콘 -->
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}favicon.svg`} />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- 테마 초기화: 화면이 그려지기 전에 실행해 깜빡임을 막습니다.
+         우선순위: 저장된 선택 → 시스템(OS) 설정 → 라이트 -->
+    <script is:inline define:vars={{ themeStorageKey }}>
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem(themeStorageKey);
+      } catch {
+        /* 저장소 접근이 막힌 환경 */
+      }
+      const systemThemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      const isValidTheme = savedTheme === 'light' || savedTheme === 'dark';
+      document.documentElement.dataset.theme = isValidTheme
+        ? savedTheme
+        : systemThemeQuery.matches
+          ? 'dark'
+          : 'light';
+
+      // 사용자가 직접 고른 적이 없으면 OS 설정 변경을 따라감
+      if (!isValidTheme) {
+        systemThemeQuery.addEventListener('change', (event) => {
+          try {
+            if (localStorage.getItem(themeStorageKey)) return; // 그 사이 버튼으로 직접 고른 경우
+          } catch {
+            /* 무시 */
+          }
+          document.documentElement.dataset.theme = event.matches ? 'dark' : 'light';
+        });
+      }
+    </script>
+  </head>
+
+  <body>
+    <!-- 배경 서명 이미지 (화면 고정, 콘텐츠 뒤) -->
+    <BackgroundSignature />
+
+    <!-- 상단 헤더 -->
+    <SiteHeader />
+
+    <!-- 페이지별 본문이 들어가는 자리 -->
+    <main>
+      <slot />
+    </main>
+
+    <!-- 하단 푸터 -->
+    <SiteFooter />
+  </body>
+</html>

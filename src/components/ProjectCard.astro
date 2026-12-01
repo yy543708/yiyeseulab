@@ -1,0 +1,144 @@
+---
+// =============================================================
+// 프로젝트 카드
+// - 프로젝트 하나를 카드로 표시합니다.
+// - url 이 있으면 카드 전체가 링크가 되고, 없으면 일반 박스로 표시됩니다.
+// - 외부 주소(http로 시작)는 새 탭으로 엽니다.
+// =============================================================
+import { projectStatusLabels, type Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+
+const hasLink = Boolean(project.url);
+const isExternalLink = project.url?.startsWith('http') ?? false;
+
+// 링크 여부에 따라 <a> 또는 <div> 로 렌더링
+const CardElement = hasLink ? 'a' : 'div';
+const linkAttributes = hasLink
+  ? {
+      href: project.url,
+      target: isExternalLink ? '_blank' : undefined,
+      rel: isExternalLink ? 'noopener noreferrer' : undefined,
+    }
+  : {};
+---
+
+<CardElement
+  class:list={['project-card', 'paper-surface', { 'project-card--linked': hasLink }]}
+  data-project-id={project.id}
+  {...linkAttributes}
+>
+  <!-- 상단: 진행 상태 배지 -->
+  <span class:list={['project-card__status', `project-card__status--${project.status}`]}>
+    {projectStatusLabels[project.status]}
+  </span>
+
+  <!-- 본문: 제목 + 설명 -->
+  <h3 class="project-card__title">
+    {project.title}
+    {hasLink && <span class="project-card__arrow" aria-hidden="true">{isExternalLink ? '↗' : '→'}</span>}
+  </h3>
+  <p class="project-card__summary">{project.summary}</p>
+
+  <!-- 하단: 태그 목록 (있을 때만) -->
+  {
+    project.tags && project.tags.length > 0 && (
+      <ul class="project-card__tags" aria-label="태그">
+        {project.tags.map((tagName) => (
+          <li class="project-card__tag">{tagName}</li>
+        ))}
+      </ul>
+    )
+  }
+</CardElement>
+
+<style>
+  /* ---------- 카드 기본 ---------- */
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    height: 100%;
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    /* 배경: 전역 .paper-surface 가 종이 질감을 깔아 서명 이미지를 가림 */
+    transition:
+      border-color var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  /* 링크가 있는 카드만 호버 반응 */
+  .project-card--linked:hover {
+    border-color: var(--color-accent);
+    /* 종이 무늬 위에 연보라를 곱해 살짝 물든 종이처럼 표현 */
+    background-color: var(--color-accent-soft);
+    background-blend-mode: multiply;
+  }
+
+  /* ---------- 진행 상태 배지 ---------- */
+  .project-card__status {
+    align-self: flex-start;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-small);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .project-card__status--live {
+    background-color: var(--color-accent);
+    color: var(--ink);
+  }
+
+  .project-card__status--in-progress {
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent-strong);
+  }
+
+  .project-card__status--planned {
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+  }
+
+  /* ---------- 제목 · 설명 ---------- */
+  .project-card__title {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--font-size-large);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .project-card__arrow {
+    color: var(--color-accent-strong);
+  }
+
+  .project-card__summary {
+    flex-grow: 1;
+    font-size: var(--font-size-small);
+    color: var(--color-text-muted);
+  }
+
+  /* ---------- 태그 ---------- */
+  .project-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .project-card__tag {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
+  .project-card__tag::before {
+    content: '#';
+    color: var(--color-accent);
+  }
+</style>

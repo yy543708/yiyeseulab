@@ -1,0 +1,37 @@
+---
+// =============================================================
+// 배경 서명 이미지
+// - 헤더 바로 아래, 화면(뷰포트) 기준 좌측 상단에 고정됩니다.
+// - 스크롤해도 같은 자리에 머무르며(position: fixed),
+//   콘텐츠보다 뒤(z-index: -1)에 있어 다른 요소에 가려질 수 있습니다.
+// - 장식용 이미지이므로 스크린 리더에서는 읽지 않습니다(alt="").
+// - 벡터(SVG) 이미지라 어떤 크기·해상도에서도 깨지지 않습니다.
+// - 이미지 교체: public/images/signature.svg 파일만 바꾸면 됩니다.
+//   (색상은 SVG 파일의 fill 속성에서 변경)
+// =============================================================
+const signatureImageSource = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}images/signature.svg`;
+---
+
+<img
+  class="background-signature"
+  src={signatureImageSource}
+  alt=""
+  aria-hidden="true"
+  width="858"
+  height="389"
+  decoding="async"
+/>
+
+<style>
+  .background-signature {
+    position: fixed;
+    top: calc(var(--header-height) + var(--space-6)); /* 헤더 바로 아래 */
+    left: var(--page-gutter);
+    z-index: -1; /* 콘텐츠 뒤에 배치 → 카드 등에 가려질 수 있음 */
+    width: var(--signature-width);
+    height: auto;
+    pointer-events: none; /* 클릭·텍스트 선택을 방해하지 않음 */
+    user-select: none;
+    opacity: 0.5;
+  }
+</style>

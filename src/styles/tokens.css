@@ -1,0 +1,92 @@
+/* =============================================================
+   디자인 토큰 (색상 · 간격 · 글꼴 · 모서리 · 전환 시간)
+   - 사이트의 모든 색상은 이 파일에서만 정의합니다.
+   - 색상을 바꾸고 싶으면 여기 값만 수정하면 전체에 반영됩니다.
+
+   [색상 구성]
+   주 색상   : 연보라(라벤더) — 같은 색상 계열의 밝기 단계만 사용
+   추가 색상 1: 종이색 (배경 — 종이 질감 이미지의 평균색)
+   추가 색상 2: 보랏빛이 살짝 도는 짙은 회색 (글자)
+   → 추가 색상은 2개이며, 다크 모드는 두 색의 역할만 바꿉니다.
+
+   [테마 전환]
+   <html data-theme="light|dark"> 값으로 결정됩니다. (BaseLayout 초기화 스크립트 참고)
+   ============================================================= */
+
+:root {
+  /* ---------- 주 색상: 연보라 단계 ---------- */
+  --lavender-100: #f2eefb; /* 아주 옅은 연보라: 배지·호버 배경 */
+  --lavender-300: #dcd2f4; /* 옅은 연보라: 테두리 */
+  --lavender-500: #b9a5e6; /* 기본 연보라: 강조 요소 */
+  --lavender-700: #6b55b2; /* 짙은 연보라: 글자 위 강조(대비 확보용) */
+
+  /* ---------- 추가 색상 (2개) ---------- */
+  --paper: #f5f3f0; /* 배경용 종이색 (질감 이미지 평균색) */
+  --ink: #2a2735;   /* 글자용 짙은 회색 */
+
+  /* ---------- 역할별 색상 (컴포넌트는 이 변수만 사용) ---------- */
+  --color-background: var(--paper);
+  --color-text: var(--ink);
+  --color-text-muted: color-mix(in srgb, var(--ink) 64%, var(--paper));
+  --color-border: color-mix(in srgb, var(--lavender-500) 55%, var(--paper));
+  --color-accent: var(--lavender-500);
+  --color-accent-strong: var(--lavender-700);
+  --color-accent-soft: var(--lavender-100);
+
+  /* ---------- 종이 질감 배경 이미지 ----------
+     - 원본 종이 사진(485px)을 바탕으로 만든 1200px '이음매 없는' 타일입니다.
+       (큰 명암 얼룩 제거 + 무작위 조각 재배치 → 반복이 눈에 띄지 않음)
+     - 화질 유지를 위해 원본 픽셀 크기(1200px) 그대로 표시하고 확대하지 않습니다.
+     - 타일을 다시 만들려면: tools/make-paper-tile.cjs 참고 */
+  --paper-texture-image: url('../assets/paper-texture.webp');
+  --paper-texture-size: 1200px;
+  --paper-texture-blend: normal; /* 다크 모드에서 multiply 로 바뀜 */
+
+  /* ---------- 글꼴 ---------- */
+  --font-family-base: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Malgun Gothic', 'Segoe UI', sans-serif;
+  --font-size-small: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-large: 1.25rem;
+  --font-size-hero: clamp(2rem, 6vw, 3.25rem);
+
+  /* ---------- 간격 ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* ---------- 레이아웃 ---------- */
+  --content-max-width: 1280px; /* PC에서 화면을 넓게 쓰도록 최대 폭 확대 */
+  --page-gutter: clamp(16px, 5vw, 64px); /* 모바일 16px → 넓은 화면 최대 64px */
+  --header-height: 64px;
+  --signature-width: 40vw; /* 배경 서명 이미지 폭: 화면 절반보다 작게 */
+
+  /* ---------- 모서리 · 전환 ---------- */
+  --radius-small: 6px;
+  --radius-medium: 12px;
+  --transition-fast: 150ms ease; /* 짧은 전환만 사용 (긴 애니메이션 금지) */
+}
+
+/* ---------- 다크 모드(밤 바닷가): 같은 색상만 역할을 바꿔 사용 ---------- */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-background: var(--ink);
+  --color-text: var(--paper);
+  --color-text-muted: color-mix(in srgb, var(--paper) 65%, var(--ink));
+  --color-border: color-mix(in srgb, var(--lavender-500) 35%, var(--ink));
+  --color-accent-strong: var(--lavender-300);
+  --color-accent-soft: color-mix(in srgb, var(--lavender-500) 16%, var(--ink));
+
+  /* 같은 종이 이미지를 짙은 배경색과 곱해(multiply) 어두운 종이처럼 보이게 함 */
+  --paper-texture-blend: multiply;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}

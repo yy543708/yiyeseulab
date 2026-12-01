@@ -1,0 +1,101 @@
+/* =============================================================
+   전역 스타일
+   - 기본 요소(body, a, 제목 등) 초기화와 공통 레이아웃 클래스만 둡니다.
+   - 개별 컴포넌트 스타일은 각 .astro 파일 안의 <style>에 있습니다.
+   ============================================================= */
+
+@import './tokens.css';
+
+/* ---------- 기본 초기화 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height); /* 고정 헤더에 섹션 제목이 가려지지 않도록 */
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: 1.65;
+  word-break: keep-all; /* 한글이 단어 중간에서 줄바꿈되지 않도록 */
+  overflow-wrap: break-word;
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 종이 질감 배경 ----------
+   - body(페이지 전체)와 .paper-surface(카드 등)에 같은 종이 이미지를 깝니다.
+   - background-attachment: fixed → 화면 기준으로 고정되므로
+     카드 안쪽 무늬가 바깥 배경과 정확히 이어져 '같은 종이'처럼 보입니다.
+   - 이미지는 확대하지 않고 원본 크기(--paper-texture-size)로 반복합니다. */
+body,
+.paper-surface {
+  background-color: var(--color-background);
+  background-image: var(--paper-texture-image);
+  background-repeat: repeat;
+  background-size: var(--paper-texture-size) var(--paper-texture-size);
+  background-attachment: fixed;
+  background-blend-mode: var(--paper-texture-blend);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- 키보드 포커스 표시 (접근성) ---------- */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-small);
+}
+
+/* ---------- 공통 레이아웃: 가운데 정렬 컨테이너 ---------- */
+.content-container {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* ---------- 공통: 섹션 제목 ---------- */
+.section-title {
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-strong);
+  margin-bottom: var(--space-6);
+}
+
+/* ---------- 움직임 줄이기 설정을 켠 사용자 배려 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

@@ -54,6 +54,25 @@ export const projectList: Project[] = [
     tags: ['memo', 'calendar'],
   },
   {
+    id: 'no-plan',
+    title: '프로젝트',
+    summary: '아직 추가적인 계획이 없습니다.',
+    status: 'planned',
+  },
+];
+
+/*
+
+export const projectList: Project[] = [
+  {
+    id: 'ysnote',
+    title: 'YSnote',
+    summary: '일일, 켈린더 메모 기능이 있는 웹사이트 입니다.',
+    status: 'live',
+    url: 'https://note.yiyeseul.com',
+    tags: ['memo', 'calendar'],
+  },
+  {
     id: 'sample-in-progress-project',
     title: '예시 프로젝트 B',
     summary: '개발 중인 프로젝트 예시입니다.',
@@ -67,3 +86,5 @@ export const projectList: Project[] = [
     status: 'planned',
   },
 ];
+
+*/

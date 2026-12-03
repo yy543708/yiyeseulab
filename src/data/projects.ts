@@ -58,7 +58,7 @@ export const projectList: Project[] = [
     title: 'GRAYBORE',
     summary: '수동 장전을 가미한 던전형 2D 탑다운 웹게임 입니다.',
     status: 'live',
-    url: 'https://note.yiyeseul.com',
+    url: 'https://game.yiyeseul.com',
     tags: ['memo', 'calendar'],
   },
   {

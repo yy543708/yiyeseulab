@@ -54,6 +54,14 @@ export const projectList: Project[] = [
     tags: ['memo', 'calendar'],
   },
   {
+    id: 'graybore',
+    title: 'GRAYBORE',
+    summary: '수동 장전을 가미한 던전형 2D 탑다운 웹게임 입니다.',
+    status: 'live',
+    url: 'https://note.yiyeseul.com',
+    tags: ['memo', 'calendar'],
+  },
+  {
     id: 'no-plan',
     title: '프로젝트',
     summary: '아직 추가적인 계획이 없습니다.',

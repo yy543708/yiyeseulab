@@ -46,12 +46,12 @@ export const projectStatusLabels: Record<ProjectStatus, string> = {
 // -------------------------------------------------------------
 export const projectList: Project[] = [
   {
-    id: 'sample-live-project',
-    title: '예시 프로젝트 A',
-    summary: '운영 중인 프로젝트 예시입니다. url을 지정하면 카드를 눌러 이동합니다.',
+    id: 'ysnote',
+    title: 'YSnote',
+    summary: '일일, 켈린더 메모 기능이 있는 웹사이트 입니다.',
     status: 'live',
-    url: 'https://example.com',
-    tags: ['Web'],
+    url: 'https://note.yiyeseul.com',
+    tags: ['memo', 'calendar'],
   },
   {
     id: 'sample-in-progress-project',

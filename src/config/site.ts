@@ -30,6 +30,6 @@ export const siteConfig = {
   /** 푸터 연락처 링크: 필요한 항목만 남기거나 추가하세요. */
   contactLinks: [
     { label: 'GitHub', href: 'https://github.com/yy543708/' },
-    { label: 'Email', href: 'mailto:hello@example.com' },
+    { label: 'Email', href: 'mailto:contact@yiyeseul.com' },
   ] satisfies ContactLink[],
 } as const;

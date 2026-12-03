@@ -14,3 +14,9 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Claude 앱 미리보기 설정 (사이트 실행과 무관)
+.claude/
+
+# 개인용 사후관리 문서
+MAINTENANCE.md
